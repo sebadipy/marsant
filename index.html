@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesoramiento on line</title>
+    <link rel="icon" type="image/x-icon" href="icono.ico">
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        /* Definición de colores corporativos */
+        :root {
+            --bs-primary: #5856D6; /* Azul/Violeta para botones y acentos */
+            --bs-secondary: #4c4499; /* Azul oscuro para títulos */
+            --bs-light-blue: #F0F4FF; /* Fondo claro de la sección 2 */
+        }
+        
+        /* Sobrescribir estilos de Bootstrap */
+        .btn-primary {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+            font-weight: bold;
+            transition: all 0.2s ease-in-out;
+            border-radius: 0.5rem; /* Usando rounded-lg de Tailwind */
+        }
+        .btn-primary:hover {
+            background-color: #4543B5;
+            border-color: #4543B5;
+            transform: scale(1.01);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+        }
+        .section-2-bg {
+            background-color: var(--bs-light-blue);
+            border: 4px solid var(--bs-secondary);
+            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+            border-radius: 1rem; /* rounded-xl */
+        }
+        .border-l-primary {
+            border-left: 4px solid var(--bs-primary);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+
+        /* Estilo específico para el botón de Comparar (deshabilitado/secundario) */
+        .btn-secondary-custom {
+            background-color: #a0a0a0; /* Gris por defecto (deshabilitado) */
+            border-color: #a0a0a0;
+            cursor: not-allowed;
+            opacity: 0.8;
+            pointer-events: none; /* Asegura que no sea clickeable cuando está inactivo */
+            font-weight: bold;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Clase para cuando el botón de Comparar esté activo (replica el estilo primario) */
+        .btn-compare-active {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+            opacity: 1;
+            cursor: pointer;
+            pointer-events: auto !important;
+        }
+        .btn-compare-active:hover {
+            background-color: #4543B5;
+            border-color: #4543B5;
+            transform: scale(1.01);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+        }
+    </style>
+</head>
+<body class="p-4 p-sm-5">
+
+    <div class="container my-5">
+        <div class="card shadow-lg border-0 rounded-4 mx-auto" style="max-width: 900px;">
+            <div class="card-body p-4 p-sm-5">
+            
+                <header class="text-center mb-5">
+                    <img src="logo.png" onerror="this.onerror=null;this.src='https://placehold.co/100x100/4c4499/ffffff?text=SAN+CRISTOBAL'"
+                         alt="Logo de San Cristóbal Seguros" class="mx-auto d-block w-auto h-auto mb-3 rounded-circle shadow-sm" style="width: 96px; height: 96px;">
+                    <p class="text-muted mt-2">Grupo Marsant Seguros</p>
+                         <h1 class="fs-2 fw-bolder text-secondary border-bottom border-2 border-secondary pb-2">
+                        Consulta on line
+                    </h1>
+                    <p class="text-muted mt-2">Completá tus datos y consultá por el seguro que necesitás</p>
+                </header>
+
+                <form id="insuranceForm" class="row g-4">
+
+                    <section class="col-12 p-4 bg-light rounded-3 border shadow-sm">
+                        <h2 class="fs-5 fw-semibold text-dark mb-4">1. Datos Personales y de contacto</h2>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" id="nombre" name="Nombre" placeholder="Nombre" required
+                                       class="form-control rounded-2 p-2" aria-label="Nombre">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" id="apellido" name="Apellido" placeholder="Apellido" required
+                                       class="form-control rounded-2 p-2" aria-label="Apellido">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="tel" id="telefono" name="Telefono" placeholder="Teléfono/Celular de Contacto" required
+                                       class="form-control rounded-2 p-2" aria-label="Teléfono/Celular de Contacto">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="col-12 p-4 rounded-4 section-2-bg">
+                        <h2 class="fs-5 fw-semibold text-secondary mb-4">2. Parámetros de Seguro y Cobertura</h2>
+
+                        <div class="row g-3 mb-4">
+                            
+                            <div class="col-md-4">
+                                <label for="tipoSeguro" class="form-label mb-1">Tipo de Seguro:</label>
+                                <select id="tipoSeguro" name="Tipo de Seguro" onchange="updateDestinoOptions(); checkComparisonButton();" required
+                                        class="form-select rounded-2 p-2">
+                                    <option value="" disabled selected>Seleccioná un tipo</option>
+                                    <option value="personas">Personas</option>
+                                    <option value="profesionales">Profesionales</option>
+                                    <option value="empresa">Empresa</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="destinoRamo" class="form-label mb-1">Destino / Ramo:</label>
+                                <select id="destinoRamo" name="Destino / Ramo" onchange="updateCoberturaOptions(); checkComparisonButton();" required disabled
+                                        class="form-select rounded-2 p-2" style="cursor: not-allowed;">
+                                    <option value="">Primero seleccioná el Tipo de Seguro</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="cobertura" class="form-label mb-1">Cobertura:</label>
+                                <select id="cobertura" name="Cobertura" required disabled onchange="checkComparisonButton()"
+                                        class="form-select rounded-2 p-2" style="cursor: not-allowed;">
+                                    <option value="">Seleccioná el Ramo primero</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mb-3">
+                            <button type="button" id="consultarBtn" onclick="simulateConsultation()"
+                                    class="btn btn-primary px-4 py-2 w-100 text-lg shadow-sm hover:shadow-lg">
+                                Consultar con un asesor virtual
+                            </button>
+                        </div>
+                        
+                        <div class="col-12">
+                            <a href="comparacion.html" id="compararBtn" disabled onclick="saveParametersForComparison()"
+                               class="btn btn-secondary-custom btn-lg w-100 text-white shadow-lg transition duration-300 ease-in-out text-center"
+                               role="button" style="pointer-events: none;">
+                                Comparar con otras compañías del grupo MARSANT
+                            </a>
+                        </div>
+
+                        <div id="respuestaContainer" class="col-12 mt-4 d-none">
+                            <label class="form-label fw-bold mb-2">Esta es la respuesta a su consulta:</label>
+                            <div id="respuestaConsulta" class="min-vh-25 p-3 bg-white border rounded shadow-sm text-muted fst-italic lh-base">
+                                <p class="text-muted mb-0">En breve le contestaré tu consulta...</p>
+                            </div>
+                        </div>
+                        
+                        <div id="emailSuccessMessage" class="col-12 mt-4 d-none">
+                            <div class="alert alert-success fw-bold" role="alert">
+                                ✅ Datos de contacto enviados al equipo.
+                            </div>
+                        </div>
+                    </section>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // ⭐️ CAMBIÁ ESTA URL por la de tu Google Apps Script publicada (Versión "Cualquier usuario").
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOsIlivtkKQtrT155yUS77wAlVcEv6gl_4m_jtzXVgnJEtOa6DYyKc3nPY0L_V78c-Ew/exec"; 
+        
+        // --- Opciones de Seguros ---
+        const insuranceOptions = {
+            personas: ["Automotor", "Hogar", "Seguro de Vida", "Embarcaciones", "Alquiler Garantizado", "Seguro contra Incendio", "Motos"],
+            profesionales: ["Accidentes Personales", "Caución", "Mala Praxis"],
+            empresa: ["Flota Automotor", "Vida Colectivo", "Accidentes Personales Colectivo", "Riesgos Agropecuarios", "Comercio", "Todo Riesgo Operativo", "Seguro Técnico", "Transporte", "Responsabilidad Civil", "Consorcio", "Caución", "Incendio", "Sepelio Colectivo"]
+        };
+
+        const coverageOptions = {
+            "Automotor": ["Tercero Básico", "Terceros Completos", "Todo Riesgo con Franquicia"], "Hogar": ["Hogar Base", "Plus Hogar", "Premium Hogar"], "Seguro de Vida": ["Solicitar Cotización en Línea"], "Embarcaciones": ["Lanchas", "Veleros", "Cruceros"], "Alquiler Garantizado": ["Solicitar Cotización"], "Seguro contra Incendio": ["Cobertura Básica", "Coberturas Adicionales"], "Motos": ["Moto Base", "Moto Premium", "Moto Platinum"], "Accidentes Personales": ["Consultar Coberturas de Accidentes Personales"], "Caución": ["Consultar Coberturas de Caución"], "Mala Praxis": ["Consultar Coberturas de Mala Praxis"], "Flota Automotor": ["Consultar Coberturas de Flota Automotor"], "Vida Colectivo": ["Consultar Coberturas de Vida Colectivo"], "Accidentes Personales Colectivo": ["Consultar Coberturas de AP Colectivo"], "Riesgos Agropecuarios": ["Consultar Coberturas de Agropecuarios"], "Comercio": ["Consultar Coberturas de Comercio"], "Todo Riesgo Operativo": ["Consultar Coberturas de TRO"], "Seguro Técnico": ["Consultar Coberturas de Seguro Técnico"], "Transporte": ["Consultar Coberturas de Transporte"], "Responsabilidad Civil": ["Consultar Coberturas de RC"], "Consorcio": ["Consultar Coberturas de Consorcio"], "Incendio": ["Consultar Coberturas de Incendio"], "Sepelio Colectivo": ["Consultar Coberturas de Sepelio Colectivo"]
+        };
+        // --- Fin Opciones de Seguros ---
+
+        const tipoSeguroSelect = document.getElementById('tipoSeguro');
+        const destinoRamoSelect = document.getElementById('destinoRamo');
+        const coberturaSelect = document.getElementById('cobertura');
+        const respuestaContainer = document.getElementById('respuestaContainer'); 
+        const respuestaConsultaDiv = document.getElementById('respuestaConsulta');
+        const consultarBtn = document.getElementById('consultarBtn');
+        const compararBtn = document.getElementById('compararBtn'); // Agregado
+        const emailSuccessMessage = document.getElementById('emailSuccessMessage');
+        
+        function setSelectDisabledStyle(selectElement, isDisabled) {
+            selectElement.disabled = isDisabled;
+            // Estilos visuales con Bootstrap/CSS simple
+            selectElement.classList.toggle('bg-light', isDisabled); // Agrega un fondo gris claro
+            selectElement.style.cursor = isDisabled ? 'not-allowed' : 'pointer';
+            
+            // También aseguramos que se resetee el valor cuando se deshabilita
+            if (isDisabled) {
+                selectElement.value = "";
+            }
+        }
+        
+        /**
+         * Guarda los parámetros de seguro en localStorage antes de navegar.
+         */
+        function saveParametersForComparison() {
+            const params = {
+                tipo: tipoSeguroSelect.value,
+                ramo: destinoRamoSelect.value,
+                cobertura: coberturaSelect.value
+            };
+            localStorage.setItem('insuranceParams', JSON.stringify(params));
+            // La navegación ocurre por el href="comparacion.html" del tag <a>
+        }
+
+        /**
+         * Verifica si los tres selects de seguro están llenos y habilita/deshabilita el botón de Comparar.
+         */
+        function checkComparisonButton() {
+            const isReady = tipoSeguroSelect.value && destinoRamoSelect.value && coberturaSelect.value;
+            
+            if (isReady) {
+                compararBtn.removeAttribute('disabled');
+                // Alternar clases para darle un estilo activo (como el btn-primary)
+                compararBtn.classList.add('btn-compare-active');
+                compararBtn.classList.remove('btn-secondary-custom');
+                compararBtn.style.pointerEvents = 'auto'; // Re-habilita el click
+            } else {
+                compararBtn.setAttribute('disabled', 'disabled');
+                // Alternar clases para darle el estilo deshabilitado/secundario
+                compararBtn.classList.remove('btn-compare-active');
+                compararBtn.classList.add('btn-secondary-custom');
+                compararBtn.style.pointerEvents = 'none'; // Deshabilita el click
+            }
+        }
+
+
+        // Función para reintentos de la API de Gemini
+        async function exponentialBackoffFetch(url, options) {
+            const MAX_RETRIES = 5;
+            for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429 && response.ok) {
+                        return response;
+                    }
+                    if (attempt < MAX_RETRIES - 1) {
+                        const delay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    } else {
+                        return response;
+                    }
+                } catch (error) {
+                    if (attempt < MAX_RETRIES - 1) {
+                        const delay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    } else {
+                        throw error;
+                    }
+                }
+            }
+            throw new Error("Se alcanzó el número máximo de reintentos para la llamada a la API.");
+        }
+
+        /**
+         * Actualiza las opciones del selector de Destino/Ramo.
+         */
+        function updateDestinoOptions() {
+            const selectedType = tipoSeguroSelect.value;
+            
+            // 1. Limpia y deshabilita Destino/Ramo
+            destinoRamoSelect.innerHTML = '<option value="" disabled selected>Primero seleccioná el Tipo de Seguro</option>'; 
+            setSelectDisabledStyle(destinoRamoSelect, true);
+
+            // 2. Limpia y deshabilita Cobertura
+            updateCoberturaOptions();
+
+            if (selectedType) {
+                // Habilita Destino/Ramo
+                setSelectDisabledStyle(destinoRamoSelect, false);
+
+                // Opción por defecto
+                destinoRamoSelect.innerHTML = '<option value="" disabled selected>Seleccioná el Destino/Ramo</option>';
+
+                // Agrega las nuevas opciones
+                insuranceOptions[selectedType].forEach(ramo => {
+                    const option = document.createElement('option');
+                    option.value = ramo;
+                    option.textContent = ramo;
+                    destinoRamoSelect.appendChild(option);
+                });
+            }
+
+            // Oculta la respuesta al resetear las opciones
+            respuestaContainer.classList.add('d-none');
+            respuestaConsultaDiv.innerHTML = '<p class="text-muted mb-0">En breve le contestaré tu consulta...</p>';
+            emailSuccessMessage.classList.add('d-none');
+            // Llamada para verificar el botón de Comparar
+            checkComparisonButton();
+        }
+
+
+        /**
+         * Actualiza las opciones del selector de Cobertura.
+         */
+        function updateCoberturaOptions() {
+            const selectedRamo = destinoRamoSelect.value;
+            coberturaSelect.innerHTML = ''; // Limpia opciones anteriores
+
+            if (selectedRamo && coverageOptions[selectedRamo]) {
+                // Habilita Cobertura
+                setSelectDisabledStyle(coberturaSelect, false);
+
+                // Opción por defecto
+                coberturaSelect.innerHTML = '<option value="" disabled selected>Seleccioná la Cobertura</option>';
+
+                // Agrega las nuevas opciones
+                coverageOptions[selectedRamo].forEach(cobertura => {
+                    const option = document.createElement('option');
+                    option.value = cobertura;
+                    option.textContent = cobertura;
+                    coberturaSelect.appendChild(option);
+                });
+
+            } else {
+                // Deshabilita Cobertura
+                setSelectDisabledStyle(coberturaSelect, true);
+                const text = (selectedRamo === "") ? "Seleccioná el Ramo primero" : "No aplica / Consultar";
+                coberturaSelect.innerHTML = `<option value="" disabled selected>${text}</option>`;
+            }
+
+            // Oculta la respuesta al resetear las opciones
+            respuestaContainer.classList.add('d-none');
+            respuestaConsultaDiv.innerHTML = '<p class="text-muted mb-0">En breve le contestaré tu consulta...</p>';
+            emailSuccessMessage.classList.add('d-none');
+            // Llamada para verificar el botón de Comparar
+            checkComparisonButton();
+        }
+
+
+        /**
+         * Función para enviar el email al Apps Script de forma asíncrona (AJAX).
+         */
+        async function sendEmailAsync(formData) {
+            consultarBtn.disabled = true; // Deshabilitar mientras se envía el email
+            
+            try {
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData // FormData es el formato esperado por Apps Script
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.result === "success") {
+                        console.log("Email enviado con éxito (proceso invisible).");
+                        // Opcional: Mostrar y luego ocultar rápidamente un mensaje de éxito interno
+                        emailSuccessMessage.classList.remove('d-none');
+                        setTimeout(() => {
+                            emailSuccessMessage.classList.add('d-none');
+                        }, 3000); 
+                    } else {
+                        console.error("Error al enviar email (Apps Script reportó fallo).");
+                    }
+                } else {
+                    console.error("Error de red o HTTP al contactar Apps Script.");
+                }
+
+            } catch (error) {
+                console.error("Fallo total en el envío asíncrono del email:", error);
+            } finally {
+                consultarBtn.disabled = false; // Habilitar el botón de nuevo
+            }
+        }
+
+
+        /**
+         * Llama a la API de Gemini para obtener la respuesta y LUEGO envía el email por fetch.
+         */
+        async function simulateConsultation() {
+            const form = document.getElementById('insuranceForm');
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellido = document.getElementById('apellido').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const tipoSeguro = tipoSeguroSelect.value;
+            const destinoRamo = destinoRamoSelect.value;
+            const cobertura = coberturaSelect.value;
+
+            // 1. Validación
+            if (!nombre || !apellido || !telefono || !tipoSeguro || !destinoRamo || !cobertura) {
+                respuestaContainer.classList.remove('d-none');
+                respuestaConsultaDiv.innerHTML = `<p class="text-danger fw-bold mb-0">Verificá que todos los datos estén completos antes de consultar.</p>`;
+                return;
+            }
+
+            // 2. Preparación de la UI y Carga
+            respuestaContainer.classList.remove('d-none');
+            consultarBtn.disabled = true; 
+            respuestaConsultaDiv.innerHTML = `
+                <div class="d-flex align-items-center text-secondary fw-semibold">
+                    <div class="spinner-border text-secondary spinner-border-sm me-2" role="status">
+                        <span class="visually-hidden">Consultando...</span>
+                    </div>
+                    <span>Consultando información... Aguarda un instante...</span>
+                </div>
+            `;
+            
+            // 3. Lógica de la API de Gemini
+            const typeText = tipoSeguro.charAt(0).toUpperCase() + tipoSeguro.slice(1);
+            const systemInstruction = `Usted es un Asesor Virtual de San Cristóbal Seguros. Debe ser conciso (manteniendo la reducción de respuesta del 30%) y emplear un tono formal, profesional y respetuoso. Puede tutear respetuosamente. Resuma en dos o tres líneas clave la información más relevante sobre el seguro consultado (Ramo: ${destinoRamo}, Cobertura: ${cobertura}). Finalice indicando que el cliente puede encontrar más detalles en el sitio web de San Cristóbal.`;
+            const userPrompt = `Solicito información resumida sobre el seguro de ${destinoRamo} (${typeText}) con cobertura ${cobertura}. Esta consulta la realiza el Sr./Sra. ${nombre} ${apellido}.`;
+
+            // Configuración de la API de Gemini
+            const apiKey = "AIzaSyDtxOdAtMjCxUhjnXCPmrHvsNU6XtGPATw"; 
+            const modelName = "gemini-2.5-flash-preview-09-2025";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                tools: [{ "google_search": {} }],
+            };
+            
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+            
+            try {
+                // Obtener respuesta de Gemini
+                const response = await exponentialBackoffFetch(apiUrl, options);
+                const result = await response.json();
+                
+                let generatedText = "Lo siento, no pude responderte esta consulta. De todas maneras un asesor se va a estar comunicando telefónicamente.";
+                const candidate = result.candidates?.[0];
+                
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    generatedText = candidate.content.parts[0].text;
+                } else if (result.error) {
+                     generatedText = `Error de la API: ${result.error.message}`;
+                }
+
+                // Mostrar respuesta de la IA (visible para el usuario)
+                let finalResponse = `
+                    <p class="fw-bold mb-2 text-secondary">Respuesta del Asesor Virtual:</p>
+                    <div class="p-3 border-l-primary bg-light rounded-end-3 mb-4 lh-base">${generatedText}</div>
+                    <p class="small mt-4 mb-0">
+                        <span class="fw-semibold text-secondary">Próximo Paso:</span> Un asesor real se comunicará al <span class="text-success fw-bold">${telefono}</span> para ofrecerte una cotización personalizada de <span class="fw-semibold">${destinoRamo} (${cobertura}).</span> Gracias por confiar en Grupo Marsant Seguros.
+                    </p>
+                `;
+                respuestaConsultaDiv.innerHTML = finalResponse;
+                
+            } catch (error) {
+                respuestaConsultaDiv.innerHTML = `<p class="text-danger fw-bold mb-0">Error de Conexión: No se pudo completar la consulta. Reintentá.</p>`;
+            }
+
+            // 4. Envío del email (Proceso Interno/Invisible)
+            const formData = new FormData(form);
+            await sendEmailAsync(formData);
+
+            // El botón ya se re-habilita dentro de sendEmailAsync().
+        }
+
+        // Inicializa las opciones y el estado del botón al cargar la página
+        window.onload = () => {
+            updateDestinoOptions();
+            checkComparisonButton(); // Agregado
+        }
+    </script>
+</body>
+</html>

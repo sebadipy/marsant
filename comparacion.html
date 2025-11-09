@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparación de Seguros</title>
+    <link rel="icon" type="image/x-icon" href="icono.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+    <style>
+        /* Definición de colores corporativos (Tomados de index.html) */
+        :root {
+            --bs-primary: #5856D6; /* Azul/Violeta para botones y acentos */
+            --bs-secondary: #4c4499; /* Azul oscuro para títulos */
+            --bs-light-blue: #F0F4FF; /* Fondo claro de la sección 2 */
+        }
+        
+        /* Sobrescribir estilos de Bootstrap */
+        .btn-primary {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+            font-weight: bold;
+            transition: all 0.2s ease-in-out;
+            border-radius: 0.5rem;
+        }
+        .btn-primary:hover {
+            background-color: #4543B5;
+            border-color: #4543B5;
+            transform: scale(1.01);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .table-custom-header th {
+            background-color: var(--bs-secondary) !important;
+            color: white;
+            vertical-align: middle;
+            font-weight: bold;
+            font-size: 0.85rem; /* Reducir un poco el tamaño en general */
+        }
+        
+        /* ESTILOS DE RESPONSIVIDAD APLICADOS AQUÍ */
+        .table-custom-body td {
+            vertical-align: middle;
+            padding: 1rem 0.5rem;
+            /* Claves para la responsividad de texto en celdas pequeñas */
+            word-break: break-word; 
+            hyphens: auto;
+            font-size: 0.85rem; /* Asegurar que el texto sea chico para móviles */
+        }
+
+        /* Ajustes para pantallas aún más pequeñas */
+        @media (max-width: 640px) {
+            .table-custom-header th,
+            .table-custom-body td {
+                padding: 0.5rem 0.3rem; /* Más chico en móvil */
+                font-size: 0.75rem; /* Letra más chica para que entre */
+            }
+        }
+        /* FIN ESTILOS DE RESPONSIVIDAD */
+
+        .comparison-card {
+            border: 4px solid var(--bs-secondary);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-5">
+
+    <div class="container my-5">
+        <div class="card bg-white border-0 rounded-xl mx-auto comparison-card" style="max-width: 1200px;">
+            <div class="card-body p-4 sm:p-6">
+                
+                <header class="text-center mb-6">
+                    <h1 class="text-3xl font-extrabold text-secondary border-b-2 border-primary pb-2">
+                        Comparación de Compañías Aseguradoras
+                    </h1>
+                    <p class="text-gray-600 mt-3 text-base">
+                        Evaluación del **Tipo de Seguro** seleccionado.
+                    </p>
+                    <div id="selectedParams" class="bg-gray-100 p-3 mt-4 rounded-lg font-semibold text-gray-700">
+                        Cargando parámetros de selección...
+                    </div>
+                </header>
+
+                <!-- El elemento table-responsive de Bootstrap ya ayuda, pero necesitamos los ajustes de CSS -->
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped text-sm rounded-lg overflow-hidden">
+                        <thead class="table-custom-header" id="comparisonTableHead">
+                            </thead>
+                        <tbody id="comparisonTableBody" class="table-custom-body">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-info mt-4 text-center small rounded-lg" role="alert">
+                    ⚠️ **Importante:** Esta comparación se basa en la disponibilidad y especialización de cada compañía. Para obtener una comparación de precios y coberturas exactas, **debés contactar a un asesor** o hacer la consulta en la pantalla anterior.
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="index.html" class="btn btn-primary px-6 py-2">
+                        Volver al Asesoramiento
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <script>
+        const tableBody = document.getElementById('comparisonTableBody');
+        const tableHead = document.getElementById('comparisonTableHead');
+        const selectedParamsDiv = document.getElementById('selectedParams');
+
+        // Estructura de datos para la comparación. Ahora solo incluye los 4 ramos solicitados.
+        const comparisonData = {
+            // 1. Seguro de Auto/Flota
+            "Automotor": {
+                title: "Seguros de Automotor (Autos y Flotas)",
+                headers: ["Característica", "San Cristóbal", "Río Uruguay Seguros", "Cooperación Seguros"],
+                rows: [
+                    ["Foco Principal", "Líder en Automotores (Todo Riesgo)", "Excelencia en Terceros Completo", "Énfasis en vehículos de alta gama"],
+                    ["Cobertura Específica", "Todo Riesgo con Franquicia Fija", "Terceros Completo con cobertura de cristales y granizo", "Cobertura de Robo/Hurto total y parcial, y Granizo"],
+                    ["Ventajas", "Rápida respuesta en siniestros. Planes flexibles.", "Red de talleres propia. Asistencia mecánica 24/7.", "Costo-beneficio y beneficios en gestoría."],
+                ]
+            },
+            // 2. Seguro de Hogar
+            "Hogar": {
+                title: "Seguros de Hogar",
+                headers: ["Característica", "San Cristóbal", "Río Uruguay Seguros", "Cooperación Seguros"],
+                rows: [
+                    ["Foco Principal", "Seguro Multirriesgo para Vivienda", "Seguro para Contenido y Edificio", "Seguro de Alquileres y Consorcios"],
+                    ["Cobertura Específica", "Daños por Incendio, Robo, Responsabilidad Civil", "Cobertura de electrodomésticos y cristales", "Garantías de alquiler y RC del Consorcio"],
+                    ["Ventajas", "Cobertura de servicios de urgencia 24/7.", "Tarifas competitivas para zonas rurales.", "Planes específicos para propietarios e inquilinos."],
+                ]
+            },
+            // 3. Seguro de Motos
+            "Motos": {
+                title: "Seguros de Motos",
+                headers: ["Característica", "San Cristóbal", "Río Uruguay Seguros", "Cooperación Seguros"],
+                rows: [
+                    ["Foco Principal", "Responsabilidad Civil y Cobertura Básica", "Todo Riesgo (Motos de alta cilindrada)", "Asistencia en viaje y Cobertura de Accesorios"],
+                    ["Cobertura Específica", "Robo/Hurto e Incendio Total y Parcial", "Daños por accidente y asistencia mecánica", "Protección contra granizo y repuestos originales"],
+                    ["Ventajas", "Planes económicos para motos de baja cilindrada.", "Especialistas en motos clásicas y de colección.", "Rápida indemnización en caso de siniestro."],
+                ]
+            },
+            // 4. Seguro de Accidentes Personales
+            "Accidentes Personales": {
+                title: "Seguros de Accidentes Personales",
+                headers: ["Característica", "San Cristóbal", "Río Uruguay Seguros", "Cooperación Seguros"],
+                rows: [
+                    ["Foco Principal", "Cobertura 24/7 (Laboral y Ocio)", "Planes para deportistas y alto riesgo", "Cobertura para viajes y traslados"],
+                    ["Cobertura Específica", "Indemnización por muerte e invalidez", "Renta diaria por internación", "Asistencia médica y farmacéutica de emergencia"],
+                    ["Ventajas", "Planes flexibles para monotributistas y autónomos.", "Amplia red de prestadores en el interior del país.", "Beneficios en centros de rehabilitación."],
+                ]
+            }
+        };
+
+
+        /**
+         * Inicializa la página de comparación leyendo los parámetros y renderizando la tabla.
+         * Ahora la data se selecciona en base al RAMO (no solo al TIPO).
+         */
+        function initializeComparison() {
+            const paramsString = localStorage.getItem('insuranceParams');
+            
+            if (!paramsString) {
+                // Si no hay parámetros, muestra un mensaje de error o redirige
+                selectedParamsDiv.innerHTML = '<span class="text-red-600">❌ Error: No se encontraron parámetros de seguro. Por favor, volvé a la pantalla anterior y seleccioná los tres campos.</span>';
+                tableHead.innerHTML = '';
+                tableBody.innerHTML = '<tr><td colspan="4" class="text-center p-5 text-gray-500">No hay datos para mostrar sin parámetros de selección.</td></tr>';
+                return;
+            }
+
+            try {
+                const params = JSON.parse(paramsString);
+                const tipo = params.tipo;
+                const ramo = params.ramo; // Usamos el ramo para seleccionar la data
+                const cobertura = params.cobertura;
+                
+                const typeDisplay = tipo.charAt(0).toUpperCase() + tipo.slice(1);
+                
+                // 1. Mostrar parámetros seleccionados
+                selectedParamsDiv.innerHTML = `
+                    **Tipo Seleccionado:** <span class="text-primary">${typeDisplay}</span> | 
+                    **Ramo Seleccionado:** <span class="text-primary">${ramo}</span> | 
+                    **Cobertura Seleccionada:** <span class="text-primary">${cobertura}</span>
+                `;
+
+                // 2. Renderizar tabla según el RAMO de Seguro (USA EL RAMO GUARDADO)
+                const data = comparisonData[ramo]; 
+
+                if (!data) {
+                    // Si el ramo seleccionado no coincide con ninguno de los 4 ramos configurados,
+                    // mostramos un mensaje de error claro y la tabla vacía.
+                    selectedParamsDiv.innerHTML = `<span class="text-red-600">❌ Error: No hay datos de comparación detallados para el Ramo "${ramo}". Solo se admiten: Automotor, Hogar, Motos o Accidentes Personales.</span>`;
+                    
+                    tableHead.innerHTML = `
+                        <tr>
+                            <th colspan="4" class="text-2xl text-center py-3">Ramo No Soportado para Comparación</th>
+                        </tr>
+                        <tr>
+                            <th>Característica</th><th>San Cristóbal</th><th>Río Uruguay Seguros</th><th>Cooperación Seguros</th>
+                        </tr>
+                    `;
+
+                    tableBody.innerHTML = '<tr><td colspan="4" class="text-center p-5 text-gray-500">Por favor, volvé y seleccioná uno de los ramos que tienen datos de comparación (Automotor, Hogar, Motos, Accidentes Personales).</td></tr>';
+                    return;
+                }
+
+                // Renderizar cabecera (Si se encontró el Ramo)
+                tableHead.innerHTML = `
+                    <tr>
+                        <th colspan="4" class="text-2xl text-center py-3">${data.title} - Orientado a ${typeDisplay}</th>
+                    </tr>
+                    <tr>
+                        ${data.headers.map(header => `<th>${header}</th>`).join('')}
+                    </tr>
+                `;
+
+                // Renderizar cuerpo de la tabla
+                tableBody.innerHTML = data.rows.map(row => `
+                    <tr>
+                        ${row.map(cell => `<td class="text-center">${cell}</td>`).join('')}
+                    </tr>
+                `).join('');
+
+            } catch (e) {
+                selectedParamsDiv.innerHTML = '<span class="text-red-600">❌ Error al procesar los datos guardados.</span>';
+                console.error("Error al parsear localStorage:", e);
+            }
+        }
+
+        // Ejecutar la inicialización al cargar la página
+        window.onload = initializeComparison;
+    </script>
+</body>
+</html>
